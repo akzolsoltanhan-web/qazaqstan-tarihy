@@ -1,4 +1,4 @@
-const API_KEY = "AQ.Ab8RN6La04y7CNk1b11nkNcFRNqUz9-KM7i7ogqT3Dy62fp5BA";
+const API_KEY = "AQ.Ab8RN6IeNfm5IVKBV2mKjY4a7rLS14v9DQvMiv6CNQ3QwfgHYw";
 
 // Беттерді ауыстыру логикасы
 function openTab(tabName) {
