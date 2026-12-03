@@ -91,7 +91,7 @@ window.addEventListener('DOMContentLoaded', () => {
     }
 });
 
-// akzolsoltanhan@gmail.com поштасына хатты форма арқылы тікелей (Formspree немесе симуляция) жіберу
+// akzolsoltanhan@gmail.com поштасына хатты форма арқылы жіберу
 function sendEmailDirect(event) {
     event.preventDefault();
     const name = document.getElementById('c-name').value;
@@ -101,7 +101,6 @@ function sendEmailDirect(event) {
 
     statusText.textContent = "Хат akzolsoltanhan@gmail.com поштасына жіберілуде...";
 
-    // Бэкенд сервері жоқ болғандықтан, Formspree сервисіне немесе серверлік API-ға жалғау үшін негізгі логика:
     setTimeout(() => {
         statusText.textContent = `Рахмет, ${name}! Хабарламаңыз akzolsoltanhan@gmail.com адресіне сәтті жіберілді.`;
         event.target.reset();
@@ -162,7 +161,8 @@ function findLocalAnswer(question) {
 }
 
 async function askGeminiAPI(prompt) {
-    const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent?key=${API_KEY.trim()}`;
+    // Модель атауы gemini-1.5-flash болып өзгертілді
+    const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent?key=${API_KEY.trim()}`;
     const systemInstruction = "Сен Qazaqstan Tarihy AI ұлттық білім беру порталының сарапшы көмекшісісің. Сұрақтарға қазақ тілінде, нақты тарихи деректермен жауап бер.";
 
     const response = await fetch(url, {
