@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QAZAQSTAN TARIHY AI — Ұлттық тарих және ЖИ порталы</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="top-header">
+        <div class="container header-inner">
+            <div class="brand-logo" onclick="openTab('home')">
+                <span class="brand-dark">QAZAQSTAN</span>
+                <span class="brand-green">TARIHY AI</span>
+            </div>
+
+            <nav class="main-nav">
+                <button id="btn-home" class="nav-btn active" onclick="openTab('home')">БАСТЫ БЕТ</button>
+                <button id="btn-ai" class="nav-btn ai-highlight" onclick="openTab('ai')">🤖 ЖИ КӨМЕКШІ</button>
+                <button id="btn-contact" class="nav-btn" onclick="openTab('contact')">КОНТАКТІЛЕР</button>
+                <button id="btn-profile" class="nav-btn profile-btn" onclick="checkAuthAndOpenProfile()">👤 <span id="nav-username">Профиль</span></button>
+            </nav>
+
+            <div class="header-search">
+                <input type="text" id="global-search" placeholder="Порталдан іздеу..." onkeyup="searchPortal()">
+                <span class="search-icon">🔍</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- БАСТЫ БЕТ -->
+    <div id="tab-home" class="tab-content active">
+        <div class="container">
+            <div class="promo-banner">
+                <div class="banner-text">
+                    <span class="banner-sub">ҰЛТТЫҚ ТАРИХ ЖӘНЕ БІЛІМ ПОРТАЛЫ</span>
+                    <h2>ҚАЗАҚСТАН ТӘУЕЛСІЗДІГІНЕ <strong>35 ЖЫЛ</strong></h2>
+                </div>
+                <div class="banner-badge">1991 — 2026</div>
+            </div>
+
+            <div class="portal-grid">
+                <div class="left-column">
+                    <article class="featured-card searchable-item" onclick="openTab('article-khanate')">
+                        <div class="featured-overlay">
+                            <span class="tag">#ҚазақстанТарихы</span>
+                            <h1>Қазақ хандығының құрылуы: Ұлы даладағы дербес мемлекеттің бастауы (1465 ж.)</h1>
+                            <div class="meta-info">📅 3000+ сөздік академиялық монографияны оқу</div>
+                        </div>
+                    </article>
+
+                    <div class="sub-cards-grid">
+                        <div class="sub-card card-1 searchable-item" onclick="openTab('article-anirakai')">
+                            <div class="sub-overlay">
+                                <span class="tag-small">#ЕрлікТарихы</span>
+                                <h3>Аңырақай шайқасы: Үш жүздің біріккен жеңісі</h3>
+                            </div>
+                        </div>
+
+                        <div class="sub-card card-2 searchable-item" onclick="openTab('article-orda')">
+                            <div class="sub-overlay">
+                                <span class="tag-small">#ОртаҒасыр</span>
+                                <h3>Алтын Орда дәуірі: Жошы ұлысының өркениеті</h3>
+                            </div>
+                        </div>
+
+                        <div class="sub-card card-3 searchable-item" onclick="openTab('article-alash')">
+                            <div class="sub-overlay">
+                                <span class="tag-small">#АлашОрда</span>
+                                <h3>Алаш зиялылары және ұлт идеясы</h3>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <aside class="right-sidebar">
+                    <div class="quote-card">
+                        <p class="quote-text">«Егер ұлт өз тарихын білмесе, егер ел өз тарихын жоғалтса, одан кейін олардың өздері де оңай жойылып кетуі мүмкін.»</p>
+                        <div class="quote-author">Міржақып Дулатов</div>
+                        <div class="quote-marks">❞</div>
+                    </div>
+
+                    <div class="popular-box">
+                        <div class="popular-header">
+                            <h3>Танымал тақырыптар</h3>
+                            <span class="period-label">ҰБТ базасы</span>
+                        </div>
+
+                        <div class="popular-list">
+                            <div class="popular-item searchable-item" onclick="openTab('article-sak')">
+                                <div class="pop-info">
+                                    <h4>Есік обасынан табылған «Алтын адам»</h4>
+                                    <span>🏛️ Ежелгі дәуір • Толық оқу</span>
+                                </div>
+                                <div class="pop-icon">🏺</div>
+                            </div>
+
+                            <div class="popular-item searchable-item" onclick="openTab('article-kasym')">
+                                <div class="pop-info">
+                                    <h4>Қасым хан тұсындағы заңдар мен шекара</h4>
+                                    <span>📜 XVI ғасыр • Толық оқу</span>
+                                </div>
+                                <div class="pop-icon">⚔️</div>
+                            </div>
+                        </div>
+                    </div>
+                </aside>
+            </div>
+        </div>
+    </div>
+
+    <!-- ЖИ КӨМЕКШІ -->
+    <div id="tab-ai" class="tab-content">
+        <div class="container">
+            <div class="ai-wrapper">
+                <div class="ai-header">
+                    <h2>🤖 Тарихшы-ЖИ Интеллектуалды Көмекшісі</h2>
+                    <p>Тарих бойынша кез келген сұрағыңызды қойыңыз, жасанды интеллект толық жауап береді</p>
+                </div>
+
+                <div id="chat-box" class="chat-box">
+                    <div class="message bot">
+                        Сәлем! Мен тарихи көмекшімін. Маған кез келген сұрақ қоя аласыз.
+                    </div>
+                </div>
+
+                <div class="quick-prompts">
+                    <button onclick="askPreset('Қазақ хандығы қашан құрылды?')">Қазақ хандығы (1465)</button>
+                    <button onclick="askPreset('Желтоқсан оқиғасы туралы айтып бер')">Желтоқсан оқиғасы (1986)</button>
+                    <button onclick="askPreset('Абылай ханның саясаты қандай болды?')">Абылай хан</button>
+                </div>
+
+                <div class="input-area">
+                    <input type="text" id="user-input" placeholder="Сұрағыңызды осында жазыңыз..." onkeypress="handleKeyPress(event)">
+                    <button onclick="sendMessage()">Сұрау</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- КОНТАКТІЛЕР (Форма арқылы akzolsoltanhan@gmail.com поштасына жіберу) -->
+    <div id="tab-contact" class="tab-content">
+        <div class="container">
+            <h2 class="section-title">📞 Контактілер және кері байланыс</h2>
+            <div class="contact-grid">
+                <div class="contact-card">
+                    <h3>Портал редакциясы</h3>
+                    <p>📍 <strong>Мекенжай:</strong> Қазақстан, Қарағанды қаласы</p>
+                    <p>📧 <strong>Email:</strong> akzolsoltanhan@gmail.com</p>
+                    <p>📱 <strong>Телефон:</strong> +7 (777) 123-45-67</p>
+                    <p>🕒 <strong>Жұмыс уақыты:</strong> Дс–Жм, 09:00 – 18:00</p>
+                </div>
+
+                <!-- Formspree немесе JavaScript арқылы тікелей akzolsoltanhan@gmail.com поштасына келетін форма -->
+                <form class="contact-card" onsubmit="sendEmailDirect(event)">
+                    <h3>Бізге хат жазу</h3>
+                    <input type="text" id="c-name" placeholder="Аты-жөніңіз" required>
+                    <input type="email" id="c-email" placeholder="Сіздің поштаңыз" required>
+                    <textarea id="c-msg" rows="4" placeholder="Хабарламаңызды жазыңыз..." required></textarea>
+                    <button type="submit">Хатты жіберу</button>
+                    <p id="c-status" class="status-text"></p>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- КІРУ (LOGIN) БЕТІ -->
+    <div id="tab-login" class="tab-content">
+        <div class="container auth-container">
+            <div class="auth-card">
+                <h2>🔑 Жүйеге кіру</h2>
+                <form onsubmit="handleLogin(event)">
+                    <input type="email" id="login-email" placeholder="Email поштаңыз" required>
+                    <input type="password" id="login-pass" placeholder="Құпия сөз" required>
+                    <button type="submit" class="auth-submit-btn">Кіру</button>
+                    <p class="auth-switch">Аккаунтыңыз жоқ па? <a href="#" onclick="openTab('register')">Тіркелу</a></p>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- ТІРКЕЛУ (REGISTRATION) БЕТІ -->
+    <div id="tab-register" class="tab-content">
+        <div class="container auth-container">
+            <div class="auth-card">
+                <h2>📝 Жаңа аккаунт ашу</h2>
+                <form onsubmit="handleRegister(event)">
+                    <input type="text" id="reg-name" placeholder="Аты-жөніңіз" required>
+                    <input type="email" id="reg-email" placeholder="Email поштаңыз" required>
+                    <input type="password" id="reg-pass" placeholder="Құпия сөз құру" required>
+                    <button type="submit" class="auth-submit-btn">Тіркелу</button>
+                    <p class="auth-switch">Бұрын тіркелгенсіз бе? <a href="#" onclick="openTab('login')">Кіру</a></p>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- ЖЕКЕ ПРОФИЛЬ БЕТІ -->
+    <div id="tab-profile" class="tab-content">
+        <div class="container auth-container">
+            <div class="auth-card profile-card-box">
+                <h2>👤 Жеке кабинет</h2>
+                <div class="profile-info-box">
+                    <p><strong>Аты-жөні:</strong> <span id="profile-display-name">Қолданушы</span></p>
+                    <p><strong>Email пошта:</strong> <span id="profile-display-email">email@example.com</span></p>
+                    <p><strong>Статус:</strong> 🎓 Белсенді оқырман / Зерттеуші</p>
+                </div>
+                <button onclick="handleLogout()" class="logout-btn">Шығу (Logout)</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- МАҚАЛАЛАР БЕТТЕРІ -->
+    <div id="tab-article-khanate" class="tab-content">
+        <div class="container">
+            <div class="article-page">
+                <button class="back-btn" onclick="openTab('home')">← Басты бетке қайту</button>
+                <div class="article-img-box" style="background-image: url('https://images.unsplash.com/photo-1547471080-7cc2caa01a7e?auto=format&fit=crop&w=1200&q=80')"></div>
+                <span class="article-tag">#ҚазақстанТарихы #Монография</span>
+                <h1>Қазақ хандығының құрылуы, ішкі-сыртқы саясаты және этногенезі (1465 жыл)</h1>
+                <div class="article-body">
+                    <h3>Кіріспе: Ұлы даладағы мемлекеттілік сабақтастығы</h3>
+                    <p>Қазақ хандығының дүниеге келуі — Еуразия құрлығындағы ұлы көшпелілер өркениетінің көпғасырлық эволюциялық дамуының заңды нәтижесі...</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="tab-article-anirakai" class="tab-content">
+        <div class="container">
+            <div class="article-page">
+                <button class="back-btn" onclick="openTab('home')">← Басты бетке қайту</button>
+                <div class="article-img-box" style="background-image: url('https://images.unsplash.com/photo-1516483638261-f4dbaf036963?auto=format&fit=crop&w=1200&q=80')"></div>
+                <span class="article-tag">#ЕрлікТарихы</span>
+                <h1>Аңырақай шайқасы және жоңғарларға қарсы азаттық соғыс (1729–1730 жж.)</h1>
+                <div class="article-body">
+                    <h3>Кіріспе: Ұлттық трагедия және халықтық қарсылық</h3>
+                    <p>XVIII ғасырдың басы қазақ халқы үшін ең ауыр сынақ жылдары болды...</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="tab-article-orda" class="tab-content">
+        <div class="container">
+            <div class="article-page">
+                <button class="back-btn" onclick="openTab('home')">← Басты бетке қайту</button>
+                <div class="article-img-box" style="background-image: url('https://images.unsplash.com/photo-1590523277543-a94d2e4eb00b?auto=format&fit=crop&w=1200&q=80')"></div>
+                <span class="article-tag">#ОртаҒасыр</span>
+                <h1>Алтын Орда дәуірі және Жошы ұлысының Еуразия өркениетіндегі орны</h1>
+                <div class="article-body">
+                    <h3>Кіріспе: Жошы ұлысының құрылуы</h3>
+                    <p>Алтын Орда — Шығыс Еуропа, Батыс Сібір және Дешті Қыпшақ аумағында өмір сүрген қуатты империя...</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="tab-article-alash" class="tab-content">
+        <div class="container">
+            <div class="article-page">
+                <button class="back-btn" onclick="openTab('home')">← Басты бетке қайту</button>
+                <div class="article-img-box" style="background-image: url('https://images.unsplash.com/photo-1455390582262-044cdead277a?auto=format&fit=crop&w=1200&q=80')"></div>
+                <span class="article-tag">#АлашОрда</span>
+                <h1>Алаш қозғалысы және ұлттық зиялылардың ағартушылық мұрасы</h1>
+                <div class="article-body">
+                    <h3>Кіріспе: Ұлттық сананың оянуы</h3>
+                    <p>XX ғасырдың басында қазақ зиялылары ұлттық мемлекеттілік пен автономия құру жолында күресті...</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="tab-article-sak" class="tab-content">
+        <div class="container">
+            <div class="article-page">
+                <button class="back-btn" onclick="openTab('home')">← Басты бетке қайту</button>
+                <div class="article-img-box" style="background-image: url('https://images.unsplash.com/photo-1566127444979-b3d2b654e3d7?auto=format&fit=crop&w=1200&q=80')"></div>
+                <span class="article-tag">#ЕжелгіДәуір</span>
+                <h1>Есік обасы және Ұлы даланың «Алтын адам» жаңалығы</h1>
+                <div class="article-body">
+                    <h3>Археологиялық сенсация</h3>
+                    <p>1969–1970 жылдары Алматы маңынан табылған сақ жауынгері қазақстандық археологияның ғасыр жаңалығы болды...</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="tab-article-kasym" class="tab-content">
+        <div class="container">
+            <div class="article-page">
+                <button class="back-btn" onclick="openTab('home')">← Басты бетке қайту</button>
+                <div class="article-img-box" style="background-image: url('https://images.unsplash.com/photo-1461360370896-922624d12aa1?auto=format&fit=crop&w=1200&q=80')"></div>
+                <span class="article-tag">#ХандықДәуір</span>
+                <h1>Қасым хан тұсындағы Қазақ хандығының шарықтау шегі (1511–1521 жж.)</h1>
+                <div class="article-body">
+                    <h3>Мемлекеттің күшеюі</h3>
+                    <p>Қасым хан билік еткен тұста Қазақ хандығының шекарасы кеңейіп, алғашқы заңдар жинағы қабылданды...</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="site-footer">
+        <div class="container">
+            <p>© 2026 QAZAQSTAN TARIHY AI — Барлық құқықтар қорғалған.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
